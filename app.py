@@ -456,9 +456,34 @@ st.markdown("""
 # FOOTER
 # --------------------------------------------------
 
-st.markdown("""
-<hr>
-<p style="text-align:center; color:#a78bfa;">
-    ⚡ GenZ Slang Translator | Built with Python & Streamlit
-</p>
+st.markdown(f"""
+<div class="project-info-title">
+    PROJECT OVERVIEW
+</div>
+
+<div class="info-grid">
+    <div class="info-item">
+        <div class="info-value">{len(slang_dictionary)}</div>
+        <div class="info-label">Slang Pairs</div>
+    </div>
+
+    <div class="info-item">
+        <div class="info-value">02</div>
+        <div class="info-label">Translation Modes</div>
+    </div>
+
+    <div class="info-item">
+        <div class="info-value">Dictionary Matching</div>
+        <div class="info-label">Translation Method</div>
+    </div>
+
+    <div class="info-item">
+        <div class="info-value">Regex</div>
+        <div class="info-label">Text Preprocessing</div>
+    </div>
+</div>
+
+<div class="tech-stack">
+    Python &nbsp; | &nbsp; Streamlit &nbsp; | &nbsp; Joblib
+</div>
 """, unsafe_allow_html=True)
