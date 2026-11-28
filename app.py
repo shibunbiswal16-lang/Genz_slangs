@@ -48,25 +48,23 @@ def clear_result():
 st.markdown("""
 <style>
 
-/* Main background */
 .stApp {
     background: linear-gradient(135deg, #0f172a, #1e1b4b, #312e81);
     color: white;
 }
 
-/* Main container */
 .main .block-container {
     max-width: 850px;
     padding-top: 2rem;
     padding-bottom: 3rem;
 }
 
-/* Text */
 h1, h2, h3, p, label {
     color: white !important;
 }
 
 /* Main title */
+
 .main-title {
     text-align: center;
     font-size: 42px;
@@ -82,7 +80,57 @@ h1, h2, h3, p, label {
     margin-bottom: 25px;
 }
 
+/* Project Overview */
+
+.project-info {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(196,181,253,0.25);
+    border-radius: 18px;
+    padding: 22px;
+    margin: 25px 0;
+}
+
+.project-info-title {
+    font-size: 13px;
+    color: #c4b5fd;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.info-item {
+    background: rgba(255,255,255,0.06);
+    padding: 16px;
+    border-radius: 12px;
+}
+
+.info-value {
+    font-size: 20px;
+    font-weight: 800;
+    color: white;
+}
+
+.info-label {
+    color: #c4b5fd;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.tech-stack {
+    text-align: center;
+    color: #c4b5fd;
+    margin-top: 18px;
+    font-size: 13px;
+}
+
 /* Section cards */
+
 .section-card {
     background: rgba(255,255,255,0.06);
     padding: 22px;
@@ -92,6 +140,7 @@ h1, h2, h3, p, label {
 }
 
 /* Translation result */
+
 .result-card {
     background: linear-gradient(135deg, #312e81, #581c87);
     padding: 35px 20px;
@@ -125,6 +174,7 @@ h1, h2, h3, p, label {
 }
 
 /* Buttons */
+
 div.stButton > button {
     width: 100%;
     background: linear-gradient(90deg, #7c3aed, #9333ea);
@@ -143,11 +193,13 @@ div.stButton > button:hover {
 }
 
 /* Inputs */
+
 .stSelectbox, .stTextInput {
     color: white;
 }
 
 /* History */
+
 .history-card {
     background: rgba(255,255,255,0.07);
     padding: 14px;
@@ -155,6 +207,8 @@ div.stButton > button:hover {
     margin-bottom: 10px;
     border-left: 4px solid #a78bfa;
 }
+
+/* Footer */
 
 .footer {
     text-align: center;
@@ -175,9 +229,52 @@ st.markdown(
 )
 
 st.markdown(
-    '<div class="subtitle">Speak less. Slay more. Translate smarter.</div>',
+    '<div class="subtitle">'
+    'Speak less. Slay more. Translate smarter.'
+    '</div>',
     unsafe_allow_html=True
 )
+
+
+# ---------------- PROJECT OVERVIEW ----------------
+
+st.markdown(f"""
+<div class="project-info">
+
+    <div class="project-info-title">
+        PROJECT OVERVIEW
+    </div>
+
+    <div class="info-grid">
+
+        <div class="info-item">
+            <div class="info-value">{len(slang_dictionary)}</div>
+            <div class="info-label">Slang Pairs</div>
+        </div>
+
+        <div class="info-item">
+            <div class="info-value">02</div>
+            <div class="info-label">Translation Modes</div>
+        </div>
+
+        <div class="info-item">
+            <div class="info-value">Dictionary Matching</div>
+            <div class="info-label">Translation Method</div>
+        </div>
+
+        <div class="info-item">
+            <div class="info-value">Regex</div>
+            <div class="info-label">Text Preprocessing</div>
+        </div>
+
+    </div>
+
+    <div class="tech-stack">
+        Python &nbsp; | &nbsp; Streamlit &nbsp; | &nbsp; Joblib
+    </div>
+
+</div>
+""", unsafe_allow_html=True)
 
 st.divider()
 
@@ -239,8 +336,14 @@ if st.session_state.result:
     st.markdown(
         f"""
         <div class="result-card">
-            <div class="result-label">✨ TRANSLATION RESULT</div>
-            <div class="result-word">{safe_result}</div>
+            <div class="result-label">
+                ✨ TRANSLATION RESULT
+            </div>
+
+            <div class="result-word">
+                {safe_result}
+            </div>
+
             <div class="result-footer">
                 Your GenZ translation is ready 🚀
             </div>
@@ -278,6 +381,7 @@ if search:
             search_text in normal.lower()
             or search_text in slang.lower()
         ):
+
             suggestions.append((slang, normal))
 
     if suggestions:
@@ -287,7 +391,7 @@ if search:
         for slang, normal in suggestions[:8]:
 
             if st.button(
-                f"🔥 {slang}  →  {normal}",
+                f"🔥 {slang} → {normal}",
                 key=f"dictionary_{slang}"
             ):
 
@@ -319,11 +423,19 @@ if st.session_state.selected_slang:
     st.markdown(
         f"""
         <div class="result-card">
-            <div class="result-label">📖 SLANG MEANING</div>
-            <div class="result-word">{safe_slang}</div>
+
+            <div class="result-label">
+                📖 SLANG MEANING
+            </div>
+
+            <div class="result-word">
+                {safe_slang}
+            </div>
+
             <div class="result-footer">
                 Meaning: {safe_meaning}
             </div>
+
         </div>
         """,
         unsafe_allow_html=True
@@ -363,6 +475,130 @@ if st.session_state.history:
 else:
 
     st.info("Your translations will appear here.")
+
+
+st.divider()
+
+
+# ---------------- ABOUT THE PROJECT ----------------
+
+st.header("💡 About the Project")
+
+st.markdown("""
+<div class="section-card">
+
+    <h3>🔥 What is GenZ Slang Translator?</h3>
+
+    <p>
+        GenZ Slang Translator is an interactive web application
+        that converts everyday English phrases into popular
+        GenZ slang and translates slang back into normal English.
+    </p>
+
+    <p>
+        It contains a collection of 100 unique slang pairs
+        and provides a searchable dictionary to explore
+        internet language.
+    </p>
+
+</div>
+""", unsafe_allow_html=True)
+
+
+# ---------------- HOW IT WORKS ----------------
+
+st.header("⚙️ How It Works")
+
+st.markdown("""
+<div class="section-card">
+
+    <h3>1️⃣ Text Preprocessing</h3>
+    <p>
+        Text is converted into lowercase, punctuation is removed,
+        and extra spaces are cleaned.
+    </p>
+
+    <h3>2️⃣ Dictionary Matching</h3>
+    <p>
+        The application searches its stored dictionary
+        to find the matching slang or English phrase.
+    </p>
+
+    <h3>3️⃣ Reverse Translation</h3>
+    <p>
+        A reverse dictionary allows users to translate
+        GenZ slang back into normal English.
+    </p>
+
+    <h3>4️⃣ Display Result</h3>
+    <p>
+        The matched translation is displayed in an
+        interactive result card.
+    </p>
+
+</div>
+""", unsafe_allow_html=True)
+
+
+# ---------------- TECHNOLOGY USED ----------------
+
+st.header("💻 Technology Used")
+
+col1, col2 = st.columns(2)
+
+with col1:
+
+    st.markdown("""
+    <div class="section-card">
+        <h3>🐍 Python</h3>
+        <p>Core programming language.</p>
+    </div>
+    """, unsafe_allow_html=True)
+
+    st.markdown("""
+    <div class="section-card">
+        <h3>📦 Joblib</h3>
+        <p>Stores and loads the slang dictionary.</p>
+    </div>
+    """, unsafe_allow_html=True)
+
+with col2:
+
+    st.markdown("""
+    <div class="section-card">
+        <h3>🌐 Streamlit</h3>
+        <p>Builds the interactive web application.</p>
+    </div>
+    """, unsafe_allow_html=True)
+
+    st.markdown("""
+    <div class="section-card">
+        <h3>🔤 Regex</h3>
+        <p>Helps clean and preprocess text.</p>
+    </div>
+    """, unsafe_allow_html=True)
+
+
+# ---------------- PROJECT STATISTICS ----------------
+
+st.header("📊 Project Statistics")
+
+col1, col2, col3 = st.columns(3)
+
+col1.metric(
+    "Slang Pairs",
+    len(slang_dictionary)
+)
+
+col2.metric(
+    "Translation Modes",
+    "2"
+)
+
+col3.metric(
+    "Dictionary",
+    "Searchable"
+)
 
 
 # ---------------- FOOTER ----------------
