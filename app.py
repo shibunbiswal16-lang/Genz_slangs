@@ -117,10 +117,6 @@ div.stButton > button:hover {
     color: white;
 }
 
-h2, h3 {
-    color: #ddd6fe;
-}
-
 </style>
 """, unsafe_allow_html=True)
 
@@ -138,7 +134,7 @@ st.markdown("""
 st.divider()
 
 # TRANSLATOR
-st.subheader("🚀 Translate Your Text")
+st.subheader("🚀 Translator")
 
 mode = st.selectbox(
     "Choose Translation Mode",
@@ -200,7 +196,7 @@ if st.session_state.result is not None:
 
 # SEARCHABLE DICTIONARY
 st.divider()
-st.subheader("📖 Searchable Slang Dictionary")
+st.subheader("📖 Searchable Dictionary")
 
 search_query = st.text_input(
     "Search slang or meaning",
@@ -222,7 +218,7 @@ if search_query:
 
     if matches:
 
-        st.write("### 🔍 Suggested Matches")
+        st.write("### 🔍 Suggestions")
 
         for normal, slang in matches[:8]:
 
@@ -282,44 +278,6 @@ if st.session_state.history:
 
 else:
     st.info("Your translation history will appear here.")
-
-# ABOUT PROJECT
-st.divider()
-st.subheader("📌 About the Project")
-
-st.markdown("""
-The GenZ Slang Translator helps users understand popular
-internet abbreviations and GenZ expressions.
-
-It uses dictionary-based matching to translate between
-Normal English and GenZ slang.
-
-**Main Features:**
-- Two-way translation
-- Searchable slang dictionary
-- Translation history
-- Interactive interface
-""")
-
-# HOW IT WORKS
-st.subheader("⚙️ How It Works")
-
-st.markdown("""
-1. **Text Preprocessing:** Regex helps clean and standardize text.
-2. **Dictionary Matching:** The selected phrase is matched against the dictionary.
-3. **Reverse Translation:** A reverse dictionary supports the opposite direction.
-4. **Display Result:** The translated expression appears on the screen.
-""")
-
-# TECHNOLOGIES
-st.subheader("💻 Technologies Used")
-
-st.markdown("""
-- **Python:** Main programming language
-- **Streamlit:** Web application framework
-- **Joblib:** Loads the saved dictionary
-- **Regex:** Text preprocessing
-""")
 
 # FOOTER
 st.markdown("""
