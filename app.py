@@ -4,9 +4,9 @@ import joblib
 import re
 import html
 
-# --------------------------------------------------
-# PAGE CONFIGURATION
-# --------------------------------------------------
+# ==================================================
+# 1. PAGE CONFIGURATION
+# ==================================================
 
 st.set_page_config(
     page_title="GenZ Slang Translator",
@@ -14,9 +14,9 @@ st.set_page_config(
     layout="wide"
 )
 
-# --------------------------------------------------
-# LOAD MODEL
-# --------------------------------------------------
+# ==================================================
+# 2. LOAD DICTIONARY
+# ==================================================
 
 @st.cache_resource
 def load_model():
@@ -30,9 +30,9 @@ reverse_dictionary = {
     for normal, slang in slang_dictionary.items()
 }
 
-# --------------------------------------------------
-# SESSION STATE
-# --------------------------------------------------
+# ==================================================
+# 3. SESSION STATE
+# ==================================================
 
 if "history" not in st.session_state:
     st.session_state.history = []
@@ -43,20 +43,19 @@ if "result" not in st.session_state:
 if "selected_slang" not in st.session_state:
     st.session_state.selected_slang = None
 
-# --------------------------------------------------
-# TEXT CLEANING
-# --------------------------------------------------
+# ==================================================
+# 4. TEXT PREPROCESSING
+# ==================================================
 
 def clean_text(text):
-    text = html.unescape(str(text))
-    text = text.lower()
+    text = str(text).lower()
     text = re.sub(r"[^a-z0-9\s']", "", text)
     text = re.sub(r"\s+", " ", text).strip()
     return text
 
-# --------------------------------------------------
-# CUSTOM CSS
-# --------------------------------------------------
+# ==================================================
+# 5. CUSTOM CSS
+# ==================================================
 
 st.markdown("""
 <style>
@@ -67,15 +66,15 @@ st.markdown("""
 }
 
 .block-container {
-    padding-top: 2rem;
     max-width: 1200px;
+    padding-top: 2rem;
 }
 
 .main-title {
     text-align: center;
-    font-size: 48px;
+    font-size: 45px;
     font-weight: 800;
-    color: #ffffff;
+    color: white;
     margin-bottom: 5px;
 }
 
@@ -87,12 +86,12 @@ st.markdown("""
 }
 
 .project-info-title {
-    font-size: 19px;
+    text-align: center;
+    font-size: 20px;
     font-weight: bold;
     color: #c4b5fd;
-    text-align: center;
-    margin-bottom: 20px;
     letter-spacing: 2px;
+    margin: 20px 0;
 }
 
 .info-grid {
@@ -108,14 +107,14 @@ st.markdown("""
     border-radius: 14px;
     padding: 22px 10px;
     text-align: center;
-    min-height: 110px;
+    min-height: 105px;
     display: flex;
     flex-direction: column;
     justify-content: center;
 }
 
 .info-value {
-    font-size: 23px;
+    font-size: 22px;
     font-weight: 800;
     color: #c4b5fd;
     overflow-wrap: anywhere;
@@ -130,17 +129,7 @@ st.markdown("""
 .tech-stack {
     text-align: center;
     color: #a78bfa;
-    font-size: 14px;
     margin-bottom: 25px;
-}
-
-.section-card {
-    background: rgba(139, 92, 246, 0.10);
-    border: 1px solid rgba(167, 139, 250, 0.25);
-    border-radius: 15px;
-    padding: 22px;
-    margin-top: 15px;
-    margin-bottom: 15px;
 }
 
 .result-card {
@@ -149,7 +138,7 @@ st.markdown("""
     border-radius: 16px;
     padding: 25px;
     text-align: center;
-    margin-top: 20px;
+    margin: 20px 0;
 }
 
 .result-label {
@@ -171,7 +160,7 @@ st.markdown("""
     background: rgba(139, 92, 246, 0.10);
     border: 1px solid rgba(167, 139, 250, 0.25);
     border-radius: 10px;
-    padding: 12px;
+    padding: 13px;
     margin-bottom: 10px;
 }
 
@@ -189,17 +178,13 @@ div.stButton > button:hover {
     color: white;
 }
 
-h2, h3 {
-    color: #ddd6fe;
-}
-
 @media (max-width: 700px) {
     .info-grid {
         grid-template-columns: repeat(2, 1fr);
     }
 
     .main-title {
-        font-size: 34px;
+        font-size: 32px;
     }
 
     .info-value {
@@ -210,20 +195,23 @@ h2, h3 {
 </style>
 """, unsafe_allow_html=True)
 
-# --------------------------------------------------
-# HEADER
-# --------------------------------------------------
+# ==================================================
+# 6. HEADER
+# ==================================================
 
 st.markdown("""
-<div class="main-title">⚡ GenZ Slang Translator</div>
+<div class="main-title">
+    ⚡ GenZ Slang Translator
+</div>
+
 <div class="sub-title">
-    Translate Normal English into GenZ Slang and back again!
+    Understand GenZ language with simple two-way translation.
 </div>
 """, unsafe_allow_html=True)
 
-# --------------------------------------------------
-# PROJECT OVERVIEW
-# --------------------------------------------------
+# ==================================================
+# 7. PROJECT OVERVIEW
+# ==================================================
 
 st.markdown(f"""
 <div class="project-info-title">
@@ -261,9 +249,9 @@ st.markdown(f"""
 
 st.divider()
 
-# --------------------------------------------------
-# TRANSLATOR
-# --------------------------------------------------
+# ==================================================
+# 8. TRANSLATOR
+# ==================================================
 
 st.subheader("🚀 Translate Your Text")
 
@@ -276,9 +264,12 @@ mode = st.selectbox(
 )
 
 if mode == "Normal English → GenZ Slang":
+
     options = list(slang_dictionary.keys())
     label = "Choose a Normal English phrase"
+
 else:
+
     options = list(reverse_dictionary.keys())
     label = "Choose a GenZ slang word"
 
@@ -290,11 +281,15 @@ selected_word = st.selectbox(
 )
 
 if st.button("✨ Translate Now"):
+
     if selected_word is None:
         st.warning("Please select a word first!")
+
     else:
+
         if mode == "Normal English → GenZ Slang":
             answer = slang_dictionary[selected_word]
+
         else:
             answer = reverse_dictionary[selected_word]
 
@@ -309,23 +304,34 @@ if st.button("✨ Translate Now"):
             }
         )
 
-# --------------------------------------------------
-# TRANSLATION RESULT
-# --------------------------------------------------
+# ==================================================
+# 9. TRANSLATION RESULT
+# ==================================================
 
-if st.session_state.result:
+if st.session_state.result is not None:
+
+    safe_result = html.escape(str(st.session_state.result))
+
     st.markdown(f"""
     <div class="result-card">
-        <div class="result-label">✨ TRANSLATION RESULT</div>
-        <div class="result-text">{html.escape(st.session_state.result)}</div>
+
+        <div class="result-label">
+            ✨ TRANSLATION RESULT
+        </div>
+
+        <div class="result-text">
+            {safe_result}
+        </div>
+
     </div>
     """, unsafe_allow_html=True)
 
-# --------------------------------------------------
-# SEARCHABLE DICTIONARY
-# --------------------------------------------------
+# ==================================================
+# 10. SEARCHABLE DICTIONARY
+# ==================================================
 
 st.divider()
+
 st.subheader("📖 Searchable Slang Dictionary")
 
 search_query = st.text_input(
@@ -334,11 +340,13 @@ search_query = st.text_input(
 )
 
 if search_query:
+
     query = clean_text(search_query)
 
     matches = []
 
     for normal, slang in slang_dictionary.items():
+
         if (
             query in clean_text(normal)
             or query in clean_text(slang)
@@ -346,144 +354,153 @@ if search_query:
             matches.append((normal, slang))
 
     if matches:
+
         st.write("### 🔍 Suggested Matches")
 
         for normal, slang in matches[:8]:
+
             if st.button(
-                f"{slang.upper()}  →  {normal}",
+                f"{slang.upper()} → {normal}",
                 key=f"search_{slang}"
             ):
+
                 st.session_state.selected_slang = (slang, normal)
 
         if st.session_state.selected_slang:
+
             slang, normal = st.session_state.selected_slang
+
+            safe_slang = html.escape(str(slang))
+            safe_normal = html.escape(str(normal))
 
             st.markdown(f"""
             <div class="result-card">
-                <div class="result-label">SLANG MEANING</div>
-                <div class="result-text">{html.escape(slang)}</div>
+
+                <div class="result-label">
+                    SLANG MEANING
+                </div>
+
+                <div class="result-text">
+                    {safe_slang}
+                </div>
+
                 <p style="color:#c4b5fd; font-size:18px;">
-                    Means: {html.escape(normal)}
+                    Means: {safe_normal}
                 </p>
+
             </div>
             """, unsafe_allow_html=True)
 
     else:
+
         st.info("No matching slang found. Try another word.")
 
-# --------------------------------------------------
-# TRANSLATION HISTORY
-# --------------------------------------------------
+# ==================================================
+# 11. TRANSLATION HISTORY
+# ==================================================
 
 st.divider()
+
 st.subheader("🕒 Translation History")
 
 if st.session_state.history:
 
     if st.button("🗑️ Clear History"):
+
         st.session_state.history = []
         st.session_state.result = None
         st.rerun()
 
     for item in st.session_state.history:
+
+        safe_input = html.escape(str(item["input"]))
+        safe_output = html.escape(str(item["output"]))
+        safe_mode = html.escape(str(item["mode"]))
+
         st.markdown(f"""
         <div class="history-card">
+
             <b style="color:#c4b5fd;">
-                {html.escape(item['input'])}
+                {safe_input}
             </b>
+
             <span style="color:white;"> → </span>
-            <b style="color:#ffffff;">
-                {html.escape(item['output'])}
+
+            <b style="color:white;">
+                {safe_output}
             </b>
+
             <br>
+
             <small style="color:#a78bfa;">
-                {html.escape(item['mode'])}
+                {safe_mode}
             </small>
+
         </div>
         """, unsafe_allow_html=True)
 
 else:
+
     st.info("Your translation history will appear here.")
 
-# --------------------------------------------------
-# ABOUT PROJECT
-# --------------------------------------------------
+# ==================================================
+# 12. ABOUT PROJECT
+# ==================================================
 
 st.divider()
+
 st.subheader("📌 About the Project")
 
 st.markdown("""
-This GenZ Slang Translator helps users understand popular internet
+The GenZ Slang Translator is a simple two-way translation
+application that helps users understand popular internet
 abbreviations and GenZ expressions.
 
-It uses a dictionary-based matching approach to translate between
-Normal English and GenZ slang.
+It uses a dictionary-based matching approach to translate
+between Normal English and GenZ slang.
 
 **Main Features:**
+
 - Two-way translation
 - Searchable slang dictionary
 - Translation history
-- Simple and interactive interface
+- Interactive user interface
 """)
 
-# --------------------------------------------------
-# HOW IT WORKS
-# --------------------------------------------------
+# ==================================================
+# 13. HOW IT WORKS
+# ==================================================
 
 st.subheader("⚙️ How It Works")
 
 st.markdown("""
 1. **Text Preprocessing:** Regex helps clean and standardize text.
-2. **Dictionary Matching:** The selected phrase is matched against the dictionary.
+2. **Dictionary Matching:** The selected phrase is matched with the dictionary.
 3. **Reverse Translation:** A reverse dictionary supports the opposite direction.
-4. **Display Result:** The translated expression is shown on the screen.
+4. **Display Result:** The translated expression appears on the screen.
 """)
 
-# --------------------------------------------------
-# TECHNOLOGIES
-# --------------------------------------------------
+# ==================================================
+# 14. TECHNOLOGIES USED
+# ==================================================
 
 st.subheader("💻 Technologies Used")
 
 st.markdown("""
 - **Python:** Main programming language
 - **Streamlit:** Web application framework
-- **Joblib:** Loads the saved dictionary file
+- **Joblib:** Loads the saved dictionary
 - **Regex:** Text preprocessing
 """)
 
-# --------------------------------------------------
-# FOOTER
-# --------------------------------------------------
+# ==================================================
+# 15. FOOTER
+# ==================================================
 
-st.markdown(f"""
-<div class="project-info-title">
-    PROJECT OVERVIEW
-</div>
+st.markdown("""
+<hr>
 
-<div class="info-grid">
-    <div class="info-item">
-        <div class="info-value">{len(slang_dictionary)}</div>
-        <div class="info-label">Slang Pairs</div>
-    </div>
-
-    <div class="info-item">
-        <div class="info-value">02</div>
-        <div class="info-label">Translation Modes</div>
-    </div>
-
-    <div class="info-item">
-        <div class="info-value">Dictionary Matching</div>
-        <div class="info-label">Translation Method</div>
-    </div>
-
-    <div class="info-item">
-        <div class="info-value">Regex</div>
-        <div class="info-label">Text Preprocessing</div>
-    </div>
-</div>
-
-<div class="tech-stack">
-    Python &nbsp; | &nbsp; Streamlit &nbsp; | &nbsp; Joblib
-</div>
+<p style="text-align:center; color:#a78bfa;">
+    ⚡ GenZ Slang Translator | Built with Python & Streamlit
+</p>
 """, unsafe_allow_html=True)
